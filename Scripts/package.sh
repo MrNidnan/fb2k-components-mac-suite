@@ -18,6 +18,7 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 typeset -A DIR_MAP=(
     ["effects_dsp"]="jl_effects_dsp"
     ["effects-dsp"]="jl_effects_dsp"
+    ["columns_ui"]="ui_columns"
     ["simplaylist"]="jl_simplaylist"
     ["jl_simplaylist"]="jl_simplaylist"
     ["plorg"]="jl_plorg"
@@ -55,6 +56,7 @@ if [ -z "$1" ]; then
     echo "Usage: $0 <extension_name>"
     echo ""
     echo "Available extensions:"
+    echo "  columns_ui      - Columns UI for Mac"
     echo "  simplaylist    - SimPlaylist"
     echo "  plorg          - Playlist Organizer"
     echo "  waveform-seekbar - Waveform Seekbar"
@@ -75,7 +77,7 @@ DIR_NAME="${DIR_MAP[$INPUT_NAME]}"
 
 if [ -z "$DIR_NAME" ]; then
     echo "Error: Unknown extension '$INPUT_NAME'"
-    echo "Valid names: simplaylist, plorg, waveform-seekbar, scrobble, albumart, queue_manager, biography, tidal, spectrum, vectorscope, spectrogram, levelmeter"
+    echo "Valid names: columns_ui, simplaylist, plorg, waveform-seekbar, scrobble, albumart, queue_manager, biography, tidal, spectrum, vectorscope, spectrogram, levelmeter"
     exit 1
 fi
 
@@ -83,6 +85,12 @@ EXT_DIR="$PROJECT_ROOT/extensions/foo_${DIR_NAME}_mac"
 BUILD_DIR="$EXT_DIR/build/Release"
 COMPONENT_NAME="foo_${DIR_NAME}.component"
 OUTPUT_FILE="foo_${DIR_NAME}.fb2k-component"
+
+if [ "$DIR_NAME" = "ui_columns" ]; then
+    BUILD_DIR="$EXT_DIR/build/package/mac"
+    COMPONENT_NAME="foo_ui_columns_mac.component"
+    OUTPUT_FILE="foo_ui_columns_mac.fb2k-component"
+fi
 
 # Check extension exists
 if [ ! -d "$EXT_DIR" ]; then

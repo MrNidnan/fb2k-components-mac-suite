@@ -16,6 +16,7 @@ DISCLAIMER: All of this is a WIP, actively tested on my foobar2000 instance, but
 | [Spectrogram](#spectrogram) | Scrolling spectrogram with sharp bass lines and transients | 0.1.0 | [📖](docs/spectrogram.md) |
 | [Level Meter](#level-meter) | Peak, RMS, loudness (LUFS) and analog VU meter | 0.1.0 | [📖](docs/levelmeter.md) |
 | [Album Art (Extended)](#album-art-extended) | Multi-type album art viewer with selection support | 1.0.1 | [📖](docs/albumart.md) |
+| [Columns UI for Mac](extensions/foo_ui_columns_mac/README.md) | Configurable playlist columns and player window | 0.1.0 | [📖](extensions/foo_ui_columns_mac/README.md) |
 | [Queue Manager](#queue-manager) | Visual playback queue management | 1.2.1 | [📖](docs/queuemanager.md) |
 | [Last.fm Scrobbler](#lastfm-scrobbler) | Last.fm integration and scrobbling | 1.4.1 | – |
 | [Effects DSP](#effects-dsp) | 11 audio effects (echo, reverb, pitch shift, etc.) | 1.0.0 | – |
@@ -312,7 +313,7 @@ cd extensions/foo_jl_<name>_mac  # e.g., foo_jl_simplaylist_mac
 
 `build.sh` generates the Xcode project on the first run (`--regenerate` after adding or removing source files) and keeps its output in the component's `build/` folder, which `--install` copies into foobar2000. Restart foobar2000 afterwards.
 
-`./Scripts/build_all.sh [--clean] [--install]` builds SimPlaylist, Playlist Organizer, Waveform Seekbar and Last.fm Scrobbler in one go.
+`./Scripts/build_all.sh [--clean] [--install]` builds Columns UI for Mac, SimPlaylist, Playlist Organizer, Waveform Seekbar and Last.fm Scrobbler in one go.
 
 ## Documentation
 
@@ -360,6 +361,7 @@ Use these names in the layout text:
 | Vectorscope | `vectorscope` | `Vectorscope`, `vector_scope`, `goniometer`, `foo_jl_vectorscope`, `jl_vectorscope` |
 | Level Meter | `level_meter` | `Level Meter`, `levelmeter`, `vu_meter`, `VU Meter`, `vumeter`, `peak_meter`, `loudness_meter`, `foo_jl_levelmeter`, `jl_levelmeter` |
 | Album Art (Extended) | `albumart_ext` | `foo_jl_album_art`, `jl_album_art`, `jl_albumart`, `jl_albumart_ext` |
+| Columns UI Playlist | `columns-ui-playlist` | |
 | Queue Manager | `queue_manager` | `Queue Manager`, `QueueManager`, `Queue`, `foo_jl_queue_manager`, `jl_queue_manager` |
 | Last.fm Scrobbler (stats widget) | `lastfm_scrobbler` | `lastfm-scrobbler`, `scrobbler`, `foo_jl_scrobble`, `jl_scrobble` |
 | Spectrogram | `spectrogram` | `Spectrogram`, `foo_jl_spectrogram`, `jl_spectrogram` |

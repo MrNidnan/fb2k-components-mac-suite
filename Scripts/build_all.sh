@@ -25,6 +25,7 @@ for arg in "$@"; do
 done
 
 EXTENSIONS=(
+    "foo_ui_columns_mac"
     "foo_jl_simplaylist_mac"
     "foo_jl_plorg_mac"
     "foo_jl_wave_seekbar_mac"
